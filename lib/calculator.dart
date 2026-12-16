@@ -18,4 +18,6 @@ class Calculator {
     }
     return a ~/ b;
   }
+
+  int negate(int a) => -a;
 }
