@@ -49,4 +49,10 @@ void main() {
       expect(() => calculator.divide(1, 0), throwsArgumentError);
     });
   });
+
+  test('negate flips the sign', () {
+    expect(calculator.negate(5), -5);
+    expect(calculator.negate(-5), 5);
+    expect(calculator.negate(0), 0);
+  });
 }

@@ -46,4 +46,21 @@ void main() {
     await tapAndExpect(find.text('÷2'), '1');
     await tapAndExpect(find.text('Reset'), '0');
   });
+
+  testWidgets('± button flips the sign of the counter', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pump();
+
+    await tester.tap(find.text('±'));
+    await tester.pump();
+    expect(find.text('-1'), findsOneWidget);
+
+    await tester.tap(find.text('±'));
+    await tester.pump();
+    expect(find.text('1'), findsOneWidget);
+  });
 }

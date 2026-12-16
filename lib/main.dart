@@ -47,6 +47,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _halveCounter() => _updateCounter(_calculator.divide(_counter, 2));
 
+  void _negateCounter() => _updateCounter(_calculator.negate(_counter));
+
   void _resetCounter() => _updateCounter(0);
 
   @override
@@ -82,6 +84,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 OutlinedButton(
                   onPressed: _halveCounter,
                   child: const Text('÷2'),
+                ),
+                OutlinedButton(
+                  onPressed: _negateCounter,
+                  child: const Text('±'),
                 ),
                 OutlinedButton(
                   onPressed: _resetCounter,
